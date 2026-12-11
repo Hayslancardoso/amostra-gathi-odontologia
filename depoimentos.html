@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avaliações · nota 5,0 · Gathi Odontologia</title>
+<meta name="description" content="Nota 5,0 no Google com 697 avaliações. Leia o que os pacientes dizem sobre a Gathi Odontologia em Uberlândia.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="depoimentos.html">
+<main>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / Avaliações</div><h1 class="rv d1"><span data-count="697">697</span> vozes, <em>média 5,0.</em></h1></div>
+      <p class="lead rv d2">A nota 5,0 e o total de 697 avaliações são reais, do perfil público no Google. Os depoimentos abaixo são exemplos fictícios para esta demonstração.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div id="ghead"></div>
+      <div class="filters" style="position:static"><div class="chips" id="chips"></div><div class="right"><button class="btn btn-ink btn-sm" id="avaliar">Escrever avaliação</button></div></div>
+      <div class="mural" id="mural"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><div class="cta-block rv"><span class="orn"></span><div><span class="eyebrow light">Sua vez</span><h2 style="margin-top:20px">Seja a avaliação <em>698.</em></h2></div><div class="acts"><a href="agenda.html" class="btn btn-gold">Agendar avaliação</a><a href="tratamentos.html" class="btn btn-line">Ver tratamentos</a></div></div></div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, $$, db, reviewCard, googleHead, modal, notify, ic, stars } = G;
+  $("#ghead").innerHTML = googleHead().replace(/<a class="btn btn-line btn-sm" href="depoimentos.html">[\s\S]*?<\/a>/, "");
+  const cats = [{ id: "todas", nome: "Todas" }].concat(db.categorias.map((c) => ({ id: c.id, nome: c.nome })));
+  const count = (id) => id === "todas" ? db.depoimentos.length : db.depoimentos.filter((d) => d.cat === id).length;
+  let atual = "todas";
+  $("#chips").innerHTML = cats.map((c) => `<button class="chip ${c.id === atual ? "on" : ""}" data-c="${c.id}">${c.nome}<span class="n">${count(c.id)}</span></button>`).join("");
+  const render = () => {
+    const l = db.depoimentos.filter((d) => atual === "todas" || d.cat === atual);
+    $("#mural").innerHTML = l.map(reviewCard).join("");
+    $$("#mural .rv").forEach((el, i) => setTimeout(() => el.classList.add("in"), 60 * i));
+  };
+  $$("#chips .chip").forEach((b) => b.onclick = () => { atual = b.dataset.c; $$("#chips .chip").forEach((x) => x.classList.toggle("on", x === b)); render(); });
+  render();
+  $("#avaliar").onclick = () => {
+    const m = modal.open(`<h3>Como foi a sua experiência?</h3><p class="muted" style="margin:8px 0 20px">Demonstração: nada é publicado no Google.</p>
+      <div class="field"><label>Sua nota</label><div style="font-size:1.6rem;color:var(--gold)">${stars(5)}</div></div>
+      <div class="field"><label for="rvTxt">Comentário</label><textarea class="input" id="rvTxt" rows="4" placeholder="Conte como foi o atendimento…"></textarea></div>
+      <button class="btn btn-ink" id="rvOk" style="margin-top:8px">Enviar avaliação ${ic("arrow")}</button>`);
+    $("#rvOk", m).onclick = () => { modal.close(); notify("Obrigado! Avaliação registrada só nesta demonstração."); };
+  };
+};
+</script>
+</body>
+</html>

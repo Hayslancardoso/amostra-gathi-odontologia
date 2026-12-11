@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tratamentos · Gathi Odontologia</title>
+<meta name="description" content="Todos os tratamentos da Gathi Odontologia em Uberlândia: lentes de contato, clareamento, implantes, alinhadores invisíveis, coroas e prevenção.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="tratamentos.html">
+<main>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / Tratamentos</div><h1 class="rv d1">Cada sorriso pede um <em>caminho.</em></h1></div>
+      <p class="lead rv d2">Filtre por objetivo, busque pelo nome ou ordene por preço. Toque em um tratamento para ver detalhes e agendar.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:120px">
+    <div class="wrap">
+      <div class="filters">
+        <div class="chips" id="chips"></div>
+        <div class="right">
+          <label class="search"><span id="sIc"></span><input id="q" type="search" placeholder="Buscar tratamento" aria-label="Buscar tratamento"></label>
+          <select class="sel" id="ord" aria-label="Ordenar"><option value="rel">Mais procurados</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="dur">Mais rápidos</option></select>
+        </div>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="tgrid" id="grid"></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><div class="cta-block rv"><span class="orn"></span><div><span class="eyebrow light">Não sabe por onde começar?</span><h2 style="margin-top:20px">Comece pela <em>avaliação 3D.</em></h2><p class="lead" style="margin-top:18px;color:#A9BDB9">60 minutos, escaneamento intraoral e um plano por escrito. O valor é abatido do tratamento.</p></div><div class="acts"><a href="agenda.html?servico=avaliacao" class="btn btn-gold">Agendar avaliação</a><a href="implantes.html" class="btn btn-line">Simular implantes</a></div></div></div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, $$, ic, db, brl, modal } = G;
+  const qs = new URLSearchParams(location.search);
+  const st = { cat: qs.get("cat") || "todos", q: "", ord: "rel" };
+  $("#sIc").innerHTML = ic("search");
+  const cats = [{ id: "todos", nome: "Todos" }].concat(db.categorias);
+  const renderChips = () => {
+    $("#chips").innerHTML = cats.map((c) => `<button type="button" class="chip ${st.cat === c.id ? "on" : ""}" data-c="${c.id}">${c.nome}<span class="n">${c.id === "todos" ? db.servicos.length : db.servicos.filter((s) => s.cat === c.id).length}</span></button>`).join("");
+    $$("#chips .chip").forEach((b) => b.onclick = () => { st.cat = b.dataset.c; renderChips(); render(); history.replaceState(null, "", st.cat === "todos" ? "tratamentos.html" : "?cat=" + st.cat); });
+  };
+  const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const render = () => {
+    let l = db.servicos.filter((s) => (st.cat === "todos" || s.cat === st.cat) && norm(s.nome + " " + s.desc).includes(norm(st.q)));
+    if (st.ord === "menor") l.sort((a, b) => a.preco - b.preco);
+    if (st.ord === "maior") l.sort((a, b) => b.preco - a.preco);
+    if (st.ord === "dur") l.sort((a, b) => a.dur - b.dur);
+    if (st.ord === "rel") l.sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0));
+    $("#count").textContent = `${l.length} ${l.length === 1 ? "tratamento" : "tratamentos"}`;
+    $("#grid").innerHTML = l.length ? l.map((s) => `<button type="button" class="tcard" data-t="${s.id}"><div class="ph"><img src="${s.img}" alt="" loading="lazy"><span class="cat">${db.categoria(s.cat).nome}</span></div>
+      <div class="bd"><h3>${s.nome}</h3><p>${s.desc}</p><div class="ft"><span>${ic("clock").replace("<svg", '<svg style="width:14px;height:14px;vertical-align:-2px;margin-right:4px"')}${s.dur} min</span><span>a partir de <b>${brl(s.preco)}</b></span></div></div></button>`).join("")
+      : `<div class="empty" style="grid-column:1/-1"><h3>Nada encontrado.</h3><p>Tente outra palavra ou limpe os filtros.</p></div>`;
+    $$(".tcard").forEach((c) => c.onclick = () => abrir(c.dataset.t));
+  };
+  const abrir = (id) => {
+    const s = db.servico(id); if (!s) return;
+    const pros = db.profissionais.filter((p) => p.cats.includes(s.cat)).map((p) => p.nome).join(" · ");
+    modal.open(`<div style="aspect-ratio:16/9;overflow:hidden;border-radius:26px 26px 0 0"><img src="${s.img}" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="modal-body"><span class="eyebrow">${db.categoria(s.cat).nome}</span><h3 style="font-size:2rem;margin:12px 0">${s.nome}</h3><p class="muted">${s.desc}</p>
+      <div class="ba-info" style="margin-top:22px"><div><small>Duração</small><b>${s.dur} min</b></div><div><small>A partir de</small><b>${brl(s.preco)}</b></div><div><small>Cobrança</small><b>${s.unidade || "por sessão"}</b></div></div>
+      <p style="margin-top:18px;font-size:.86rem"><b style="color:var(--ink)">Especialistas:</b> <span class="muted">${pros}</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-ink" href="${s.cat === "implantes" ? "implantes.html" : "agenda.html?servico=" + s.id}">${s.cat === "implantes" ? "Simular orçamento" : "Agendar este tratamento"} ${ic("arrow")}</a><button class="btn btn-line" data-chat>Tirar dúvida</button></div></div>`, { raw: true });
+  };
+  $("#q").addEventListener("input", (e) => { st.q = e.target.value; render(); });
+  $("#ord").addEventListener("change", (e) => { st.ord = e.target.value; render(); });
+  renderChips(); render();
+  if (qs.get("t")) abrir(qs.get("t"));
+};
+</script>
+</body>
+</html>

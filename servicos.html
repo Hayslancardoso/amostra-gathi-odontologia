@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiência e serviços · Gathi Odontologia</title>
+<meta name="description" content="Conheça a experiência Gathi: estética do sorriso, implantes, ortodontia invisível, reabilitação e planos de cuidado Infinity Prime em Uberlândia.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="servicos.html">
+<main>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / Experiência</div><h1 class="rv d1">Odontologia <em>sem pressa,</em> do jeito que deveria ser.</h1></div>
+      <p class="lead rv d2">Cinco áreas, quatro especialistas e um único plano integrado. Você conversa com uma pessoa só, que coordena tudo.</p>
+    </div>
+    <div class="wrap"><div class="banner rv d2"><img src="img/consultorio-1.webp" alt="Consultório odontológico claro e moderno"></div></div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow rv">Áreas de cuidado</span><h2 class="rv d1" style="margin-top:20px">O que fazemos <em>de melhor.</em></h2></div><p class="lead rv d2">Escolha uma área para ver os tratamentos, preços de referência e especialistas.</p></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow rv">Como funciona</span><h2 class="rv d1" style="margin-top:20px">Quatro encontros, <em>zero surpresas.</em></h2></div></div>
+      <div class="process">
+        <div class="rv"><span class="big">01</span><h3>Escuta</h3><p>Uma hora de conversa e exame. Queremos entender o que incomoda e o que você sonha.</p></div>
+        <div class="rv d1"><span class="big">02</span><h3>Escaneamento 3D</h3><p>Fotos, vídeo e modelo digital da sua boca. Nada de massinha desconfortável.</p></div>
+        <div class="rv d2"><span class="big">03</span><h3>Plano por escrito</h3><p>Etapas, prazos, valores e alternativas. Você leva para casa e decide com calma.</p></div>
+        <div class="rv d3"><span class="big">04</span><h3>Cuidado contínuo</h3><p>Lembretes, revisões e um canal direto com a sua especialista.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow rv">Planos de cuidado</span><h2 class="rv d1" style="margin-top:20px">Infinity <em>Prime.</em></h2></div><p class="lead rv d2">Um clube para quem quer manter o sorriso impecável o ano inteiro. Valores fictícios de demonstração.</p></div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><div class="cta-block rv"><span class="orn"></span><div><span class="eyebrow light">Próximo passo</span><h2 style="margin-top:20px">Vamos conversar <em>sem compromisso?</em></h2></div><div class="acts"><a href="agenda.html" class="btn btn-gold">Agendar avaliação</a><button class="btn btn-line" data-chat>Falar com a recepção</button></div></div></div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, ic, db, brl, notify } = G;
+  const cards = db.categorias.map((c) => { const l = db.servicos.filter((s) => s.cat === c.id); const min = Math.min(...l.map((s) => s.preco));
+    return `<a class="catc rv" href="${c.id === "implantes" ? "implantes.html" : "tratamentos.html?cat=" + c.id}"><img src="${c.img}" alt="" loading="lazy"><div class="in"><small>${l.length} tratamentos · a partir de ${brl(min)}</small><div class="row"><h3>${c.nome}</h3><span class="go">${ic("arrow")}</span></div></div></a>`; });
+  cards.push(`<a class="catc rv" href="painel.html"><img src="img/consultorio-3.webp" alt="" loading="lazy"><div class="in"><small>Consultas, histórico e documentos</small><div class="row"><h3>Área do paciente</h3><span class="go">${ic("arrow")}</span></div></div></a>`);
+  $("#cats").innerHTML = cards.join("");
+  const plans = [
+    ["Essencial", 89, ["2 limpezas premium por ano", "Check-up com escaneamento anual", "10% em tratamentos estéticos"], false],
+    ["Prime", 149, ["Tudo do Essencial", "Clareamento de manutenção anual", "Prioridade na agenda", "15% em tratamentos"], false],
+    ["Infinity Prime", 249, ["Tudo do Prime", "Urgência 7 dias por semana", "Placa de proteção noturna", "20% em implantes e lentes", "Concierge pelo WhatsApp"], true]
+  ];
+  $("#plans").innerHTML = plans.map(([n, v, l, hl], i) => `<div class="plan rv d${i} ${hl ? "hl" : ""}">${hl ? '<span class="tagp">Mais escolhido</span>' : '<span style="height:26px"></span>'}<h3 style="margin-top:14px">${n}</h3><div class="pv">${brl(v)}<small> /mês</small></div><ul>${l.map((x) => `<li>${ic("check")}${x}</li>`).join("")}</ul><button class="btn ${hl ? "btn-gold" : "btn-line"}" data-plan="${n}">Quero o ${n}</button></div>`).join("");
+  document.querySelectorAll("[data-plan]").forEach((b) => b.onclick = () => notify(`Interesse no plano ${b.dataset.plan} registrado (demonstração)`));
+};
+</script>
+</body>
+</html>

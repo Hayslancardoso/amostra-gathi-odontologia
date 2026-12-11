@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Gathi Odontologia</title>
+<meta name="description" content="Acesse a área do paciente da Gathi Odontologia: agende consultas, veja seu histórico e seus documentos.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main class="login">
+  <div class="login-media">
+    <img src="img/login-sorriso.webp" alt="Mulher sorrindo em fundo verde-petróleo">
+    <div class="cap">
+      <span class="eyebrow light">Área do paciente</span>
+      <h2 style="margin-top:18px">Seu sorriso, <em>com hora marcada</em> e sem espera.</h2>
+      <div class="r"><span id="st"></span><span>5,0 · 697 avaliações no Google</span></div>
+    </div>
+  </div>
+  <div class="login-side">
+    <div class="top"><img src="img/logo-marca.png" alt="" style="width:30px"><span class="muted" style="font-size:.8rem">Uberlândia · MG</span></div>
+    <form class="login-form" id="f" novalidate>
+      <img class="logo-big" src="img/logo-nome.png" alt="Gathi Odontologia">
+      <h1>Bem-vindo de <em>volta.</em></h1>
+      <p class="lead">Entre para agendar, acompanhar seu tratamento e acessar seus documentos.</p>
+      <div class="field" data-f="nome"><label for="nome">Nome completo</label><input class="input" id="nome" name="nome" autocomplete="name" placeholder="Como devemos chamar você?"><span class="msg-err">Digite seu nome e sobrenome.</span></div>
+      <div class="field" data-f="email"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com"><span class="msg-err">Digite um e-mail válido.</span></div>
+      <div class="field" data-f="senha"><label for="senha">Senha</label><input class="input" id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"><button type="button" class="eye" aria-label="Mostrar senha" id="eye"></button><span class="msg-err">A senha precisa ter pelo menos 6 caracteres.</span></div>
+      <button class="btn btn-ink" type="submit">Entrar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="alt">primeira vez?</div>
+      <p class="muted" style="font-size:.88rem;text-align:center">É só preencher os campos acima: criamos seu acesso na hora.</p>
+      <div class="secure" id="sec"></div>
+    </form>
+    <p class="legal">Site demonstrativo · dados fictícios. Nenhuma informação é enviada a servidores.</p>
+  </div>
+</main>
+<script>
+(() => {
+  const G = window.Gathi; const { $, ic, stars, auth, notify } = G;
+  const qs = new URLSearchParams(location.search);
+  const voltar = qs.get("voltar") && !/^[a-z]+:|^\/\//i.test(qs.get("voltar")) ? qs.get("voltar") : "index.html";
+  if (auth.user()) { location.replace(voltar); return; }
+  document.addEventListener("DOMContentLoaded", () => {
+    $("#st").innerHTML = stars(5);
+    $("#eye").innerHTML = ic("eye");
+    $("#sec").innerHTML = ic("lock") + "Ambiente de demonstração protegido";
+    $("#eye").addEventListener("click", () => { const s = $("#senha"); s.type = s.type === "password" ? "text" : "password"; });
+    const rules = {
+      nome: (v) => v.trim().split(/\s+/).filter((p) => p.length > 1).length >= 2,
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      senha: (v) => v.length >= 6
+    };
+    const check = (k) => { const f = document.querySelector(`[data-f="${k}"]`); const ok = rules[k](f.querySelector("input").value); f.classList.toggle("err", !ok); f.classList.toggle("ok", ok); return ok; };
+    Object.keys(rules).forEach((k) => { const i = document.querySelector(`[data-f="${k}"] input`); i.addEventListener("blur", () => i.value && check(k)); i.addEventListener("input", () => document.querySelector(`[data-f="${k}"]`).classList.contains("err") && check(k)); });
+    $("#f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ok = Object.keys(rules).map(check).every(Boolean);
+      if (!ok) { notify("Confira os campos destacados.", "x"); return; }
+      auth.login({ nome: $("#nome").value, email: $("#email").value });
+      notify("Acesso liberado. Que bom ter você aqui!");
+      setTimeout(() => location.href = voltar, 700);
+    });
+  });
+})();
+</script>
+</body>
+</html>

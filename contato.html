@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contato e localização · Gathi Odontologia</title>
+<meta name="description" content="Fale com a Gathi Odontologia em Uberlândia/MG: horários, localização, conversa pela recepção e formulário de contato.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="contato.html">
+<main>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / Contato</div><h1 class="rv d1">Estamos <em>a um passo.</em></h1></div>
+      <p class="lead rv d2">Converse com a recepção, mande uma mensagem ou venha tomar um café. Respondemos em poucos minutos no horário comercial.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow rv">Informações</span>
+        <div class="info-list rv d1" id="info"></div>
+        <div class="map rv d2" aria-label="Mapa ilustrativo">
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img"><title>Mapa ilustrativo da região</title>
+            <rect width="640" height="360" fill="#EFE8DC"/>
+            <path d="M-20 250 C 120 230, 220 280, 360 240 S 560 180, 680 210" stroke="#BFD3CF" stroke-width="26" fill="none"/>
+            <g stroke="#FBF8F3" stroke-width="14" fill="none" stroke-linecap="round"><path d="M0 120 H640"/><path d="M0 300 H640"/><path d="M140 0 V360"/><path d="M420 0 V360"/><path d="M0 40 L640 200"/></g>
+            <g stroke="#E4DACB" stroke-width="5" fill="none"><path d="M0 70 H640"/><path d="M0 190 H640"/><path d="M60 0 V360"/><path d="M260 0 V360"/><path d="M540 0 V360"/></g>
+            <rect x="300" y="132" width="90" height="46" rx="6" fill="#D9E4DF"/><rect x="160" y="210" width="80" height="70" rx="6" fill="#DDE7D6"/>
+            <circle cx="345" cy="150" r="44" fill="#C8A96A" opacity=".18"/><circle cx="345" cy="150" r="24" fill="#C8A96A" opacity=".28"/>
+            <path d="M345 112c-15 0-26 11-26 25 0 19 26 43 26 43s26-24 26-43c0-14-11-25-26-25z" fill="#0F3B3A"/><circle cx="345" cy="137" r="9" fill="#C8A96A"/>
+            <rect x="372" y="94" width="150" height="34" rx="17" fill="#0F3B3A"/><text x="447" y="116" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="#F7F4EF">Gathi Odontologia</text>
+            <text x="20" y="344" font-family="Manrope,sans-serif" font-size="11" fill="#7C8A87">Mapa ilustrativo · localização fictícia</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow rv">Mensagem</span>
+        <form class="rv d1" id="form" novalidate style="margin-top:34px;padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper)">
+          <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:24px">Conte o que você <em>procura.</em></h2>
+          <div class="field" id="fNome"><label for="cNome">Nome</label><input class="input" id="cNome" autocomplete="name" placeholder="Seu nome completo"><span class="msg-err">Informe nome e sobrenome.</span></div>
+          <div class="field" id="fTel"><label for="cTel">Celular</label><input class="input" id="cTel" inputmode="tel" placeholder="(34) 9 0000-0000"><span class="msg-err">Informe um celular com DDD.</span></div>
+          <div class="field"><label for="cAss">Assunto</label><select class="input sel" id="cAss"><option>Quero agendar uma avaliação</option><option>Implantes</option><option>Lentes e clareamento</option><option>Alinhadores invisíveis</option><option>Planos Infinity Prime</option><option>Outro assunto</option></select></div>
+          <div class="field" id="fMsg"><label for="cMsg">Mensagem</label><textarea class="input" id="cMsg" rows="4" placeholder="Escreva aqui…"></textarea><span class="msg-err">Escreva uma mensagem curta.</span></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><button class="btn btn-ink" type="submit">Enviar mensagem</button><button class="btn btn-line" type="button" data-chat>Conversar agora</button></div>
+          <p class="muted" style="font-size:.78rem;margin-top:16px">Demonstração: nenhum dado sai do seu navegador.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, ic, auth, notify } = G;
+  const info = [
+    ["pin", "Endereço (ilustrativo)", "Av. Rondon Pacheco, 0000 · Sala 00 · Uberlândia, MG"],
+    ["clock", "Horários", "Seg a sex · 8h às 19h &nbsp;·&nbsp; Sábado · 8h às 12h"],
+    ["phone", "Telefone (fictício)", "(34) 0000-0000"],
+    ["chat", "WhatsApp", `<a href="#" data-chat style="text-decoration:underline;text-underline-offset:4px">Abrir conversa simulada</a>`],
+    ["star", "Google", "5,0 ★ · 697 avaliações"]
+  ];
+  $("#info").innerHTML = info.map(([i, t, v]) => `<div>${ic(i)}<span><small>${t}</small><b>${v}</b></span></div>`).join("");
+  const u = auth.user(); if (u) $("#cNome").value = u.nome;
+  const tel = $("#cTel");
+  tel.addEventListener("input", () => { let d = tel.value.replace(/\D/g, "").slice(0, 11); tel.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3, 7)}-${d.slice(7)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; });
+  $("#form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ok = { fNome: $("#cNome").value.trim().split(/\s+/).length >= 2, fTel: tel.value.replace(/\D/g, "").length >= 10, fMsg: $("#cMsg").value.trim().length >= 5 };
+    Object.entries(ok).forEach(([id, v]) => { $("#" + id).classList.toggle("err", !v); $("#" + id).classList.toggle("ok", v); });
+    if (Object.values(ok).every(Boolean)) { notify("Mensagem recebida! Retornamos em breve (demonstração)."); e.target.reset(); if (u) $("#cNome").value = u.nome; document.querySelectorAll("#form .field").forEach((f) => f.classList.remove("ok")); }
+  });
+};
+</script>
+</body>
+</html>

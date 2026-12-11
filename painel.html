@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel · Gathi Odontologia</title>
+<meta name="description" content="Área do paciente e visão do empresário da Gathi Odontologia: consultas, histórico, documentos, agenda do dia e Google Agenda.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="painel.html">
+<main class="wrap" style="padding-bottom:110px">
+  <div class="dash-head">
+    <div><span class="eyebrow rv" id="hoje"></span><h1 class="rv d1" style="font-size:clamp(2.4rem,4.6vw,4.2rem);margin-top:16px" id="ola"></h1></div>
+    <div class="seg rv d2" role="tablist"><button role="tab" data-v="paciente" class="on">Área do paciente</button><button role="tab" data-v="empresario">Visão do empresário</button></div>
+  </div>
+
+  <!-- PACIENTE -->
+  <section class="view on" id="v-paciente">
+    <div class="dgrid">
+      <div>
+        <div class="panel"><div class="panel-h"><h3>Próximas consultas</h3><a href="agenda.html" class="btn btn-ink btn-sm">Nova consulta</a></div><div id="proximas"></div></div>
+        <div class="panel"><div class="panel-h"><h3>Histórico</h3><span class="pill">4 atendimentos</span></div>
+          <table class="hist"><thead><tr><th>Data</th><th>Procedimento</th><th>Especialista</th><th>Status</th></tr></thead><tbody id="hist"></tbody></table></div>
+        <div class="panel"><div class="panel-h"><h3>Documentos</h3><span class="muted" style="font-size:.8rem">Toque para abrir</span></div><div class="docs" id="docs"></div></div>
+      </div>
+      <aside>
+        <div class="gcard on" style="background:linear-gradient(160deg,#0F3B3A,#1C524F)">
+          <span class="eyebrow light">Membro</span>
+          <h3><em style="color:var(--gold)">Infinity</em> Prime</h3>
+          <p style="font-size:.9rem">Duas limpezas premium por ano, clareamento de manutenção e prioridade na agenda.</p>
+          <div style="margin-top:22px;font-size:.8rem;display:flex;justify-content:space-between"><span>Próxima limpeza</span><b style="color:#F7F4EF">em 38 dias</b></div>
+          <div style="height:4px;border-radius:4px;background:rgba(247,244,239,.12);margin-top:10px"><div style="width:72%;height:100%;border-radius:4px;background:var(--gold)"></div></div>
+        </div>
+        <div class="panel"><div class="panel-h"><h3>Seu sorriso</h3></div>
+          <div class="ba" id="ba2" style="aspect-ratio:4/3;box-shadow:none"><img class="before" src="img/antes-2.webp" alt="Antes (simulação)"><img class="after" src="img/depois-2.webp" alt="Depois (simulação)"><span class="tag l">Antes</span><span class="tag r">Hoje</span><div class="handle"><span class="knob" id="k2"></span></div></div>
+          <p class="fine">Fotos clínicas do seu tratamento (simulação).</p></div>
+        <div class="panel"><div class="panel-h"><h3>Orçamentos salvos</h3></div><div id="orcs"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EMPRESÁRIO -->
+  <section class="view" id="v-empresario">
+    <div class="kpis" id="kpis"></div>
+    <div class="dgrid">
+      <div>
+        <div class="panel"><div class="panel-h"><h3>Agenda do dia</h3><span class="pill n" id="agHoje"></span></div><div class="tl" id="tl"></div></div>
+        <div class="panel"><div class="panel-h"><h3>Agendamentos na semana</h3><span class="muted" style="font-size:.8rem">site + recepção</span></div><div class="bars" id="bars"></div></div>
+        <div class="panel"><div class="panel-h"><h3>Pacientes recentes</h3></div><table class="hist"><thead><tr><th>Paciente</th><th>Tratamento</th><th>Celular</th><th>Última visita</th></tr></thead><tbody id="cli"></tbody></table></div>
+      </div>
+      <aside>
+        <div class="gcard" id="gcard">
+          <span class="st"><i></i><span id="gst">Desconectado</span></span>
+          <h3>Conectar Google Agenda</h3>
+          <p style="font-size:.9rem">Cada novo agendamento feito no site entra na agenda da clínica e dispara uma notificação no seu celular.</p>
+          <div class="phone"><div class="clock" id="pclock">09:41</div><div class="date" id="pdate"></div><div id="pushes"></div></div>
+          <button class="btn btn-gold" id="gbtn">Conectar</button>
+          <p class="fine" style="color:#8FA7A3;text-align:center">Integração simulada para demonstração.</p>
+        </div>
+        <div class="panel"><div class="panel-h"><h3>Notificações</h3><span class="pill y" id="ncount"></span></div><div class="notes" id="notes"></div></div>
+      </aside>
+    </div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, $$, ic, db, auth, agenda, store, brl, ymd, fromYmd, fmtLong, MESES, DIAS, esc, notify, modal } = G;
+  const u = auth.user(); const now = new Date();
+  $("#hoje").textContent = `${DIAS[now.getDay()]}, ${now.getDate()} de ${MESES[now.getMonth()]}`;
+  const hr = now.getHours(); const sauda = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
+  $("#ola").innerHTML = `${sauda}, <em>${esc(u.nome.split(" ")[0])}.</em>`;
+
+  // tabs
+  const setView = (v) => { $$(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $$(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v)); };
+  $$(".seg button").forEach((b) => b.onclick = () => { setView(b.dataset.v); history.replaceState(null, "", b.dataset.v === "empresario" ? "#empresario" : "#"); });
+  if (location.hash === "#empresario") setView("empresario");
+
+  /* ---- paciente ---- */
+  const add = (d) => { const x = new Date(); x.setDate(x.getDate() + d); if (x.getDay() === 0) x.setDate(x.getDate() + 1); return ymd(x); };
+  const minhas = db.agendamentos().filter((a) => a.data >= ymd(now)).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+  const seed = [{ id: "GT-DEMO1", servico: "profilaxia", pro: "beatriz", data: add(12), hora: "10:00", dur: 50, demo: true }, { id: "GT-DEMO2", servico: "clareamento", pro: "rafael", data: add(26), hora: "15:30", dur: 90, demo: true }];
+  const lista = minhas.concat(seed).slice(0, 4);
+  $("#proximas").innerHTML = lista.map((a, i) => { const d = fromYmd(a.data); const s = db.servico(a.servico), p = db.profissional(a.pro);
+    return `<div class="next"><div class="dt"><b>${d.getDate()}</b><small>${MESES[d.getMonth()].slice(0, 3)}</small></div>
+      <div><h4>${s.nome}</h4><p>${fmtLong(a.data)} · ${a.hora} às ${agenda.fim(a)} · ${p.nome}</p></div>
+      <div class="a"><a class="btn btn-line btn-sm" href="${agenda.googleUrl(a)}" target="_blank" rel="noopener">Google Agenda</a><button class="btn btn-line btn-sm" data-ics="${i}">.ics</button><a class="btn btn-ink btn-sm" href="agenda.html?servico=${a.servico}">Remarcar</a></div></div>`; }).join("");
+  $$("[data-ics]").forEach((b) => b.onclick = () => agenda.ics(lista[+b.dataset.ics]));
+
+  const hist = [["14/10/2026", "Lentes de contato · cimentação", "Dr. Rafael Teixeira"], ["30/09/2026", "Design digital do sorriso", "Dr. Rafael Teixeira"], ["12/08/2026", "Limpeza premium", "Dra. Beatriz Nogueira"], ["05/08/2026", "Avaliação com escaneamento 3D", "Dra. Beatriz Nogueira"]];
+  $("#hist").innerHTML = hist.map(([d, p, e]) => `<tr><td>${d}</td><td>${p}</td><td>${e}</td><td><span class="pill g">Concluído</span></td></tr>`).join("");
+
+  const orcs = db.orcamentos();
+  const docs = [
+    ["PDF", "Plano de tratamento", "Lentes de contato · 8 dentes", "plano"],
+    ["PDF", "Termo de consentimento", "Assinado em 30/09/2026", "termo"],
+    ["IMG", "Radiografia panorâmica", "05/08/2026", "rx"],
+    ["PDF", "Orientações pós-procedimento", "Cuidados com as lentes", "pos"]
+  ].concat(orcs.slice(0, 1).map((o) => ["PDF", "Orçamento de implantes", o.resumo, "orc"]));
+  $("#docs").innerHTML = docs.map(([t, n, s, k]) => `<button class="doc" data-doc="${k}"><span class="ic">${t}</span><span><b>${n}</b><small>${esc(s)}</small></span></button>`).join("");
+  $$("[data-doc]").forEach((b) => b.onclick = () => {
+    const n = b.querySelector("b").textContent; const k = b.dataset.doc;
+    const body = k === "orc" && orcs[0] ? orcs[0].linhas.map(([a, v]) => `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>${a}</span><b>${v}</b></div>`).join("") :
+      k === "rx" ? `<div style="aspect-ratio:2/1;border-radius:14px;background:radial-gradient(ellipse at 50% 60%,#6b7472,#1a1f1f 70%);display:grid;place-items:center;color:#cfd6d4;font-size:.8rem;letter-spacing:.2em">RADIOGRAFIA ILUSTRATIVA</div>` :
+      `<p style="margin-bottom:12px">Paciente: <b>${esc(u.nome)}</b></p><p class="muted">Este é um documento fictício de demonstração. No site real, o paciente veria aqui o arquivo assinado digitalmente pela clínica, com validade jurídica e opção de download.</p><div style="margin-top:18px;height:10px;border-radius:5px;background:var(--sand);width:90%"></div><div style="margin-top:10px;height:10px;border-radius:5px;background:var(--sand);width:75%"></div><div style="margin-top:10px;height:10px;border-radius:5px;background:var(--sand);width:82%"></div>`;
+    modal.open(`<span class="eyebrow">Documento fictício</span><h3 style="margin:14px 0 20px">${n}</h3>${body}<div style="display:flex;gap:10px;margin-top:26px"><button class="btn btn-ink btn-sm" data-close onclick="Gathi.notify('Download simulado concluído')">${ic("download")} Baixar</button><button class="btn btn-line btn-sm" data-close>Fechar</button></div>`);
+  });
+  $("#orcs").innerHTML = orcs.length ? orcs.slice(0, 3).map((o) => `<div class="note"><span class="ic">${ic("tooth")}</span><div><b>${esc(o.resumo)}</b><small>${o.total} · ${o.parcela}</small></div></div>`).join("") : `<p class="muted" style="font-size:.9rem">Nenhum orçamento ainda.</p><a class="link-u" href="implantes.html" style="margin-top:14px">Simular implantes ${ic("arrow")}</a>`;
+  $("#k2").innerHTML = ic("drag"); G.beforeAfter($("#ba2"));
+
+  /* ---- empresário ---- */
+  const dia = db.agendaDoDia();
+  const fat = dia.length * 1720 + 2340;
+  $("#kpis").innerHTML = [["Consultas hoje", dia.length, "+2 vs. ontem"], ["Receita prevista", brl(fat), "+12% na semana"], ["Nota no Google", "5,0", "697 avaliações"], ["Novos pacientes", "38", "neste mês"]]
+    .map(([a, b, c]) => `<div class="kpi rv"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join("");
+  $("#agHoje").textContent = `${now.getDate()} ${MESES[now.getMonth()].slice(0, 3)}`;
+  const nowMin = 11 * 60 + 10;
+  $("#tl").innerHTML = dia.map((a) => { const p = db.profissional(a.pro);
+    return `<div class="tl-row ${a.status === "Em atendimento" ? "now" : ""}"><time>${a.hora}</time><div><b>${esc(a.paciente)}</b><small>${esc(a.servico)} · ${p ? p.nome : ""}</small></div><span class="pill ${a.st}">${a.status}</span></div>`; }).join("");
+  const sem = [["seg", 14], ["ter", 17], ["qua", 12], ["qui", 19], ["sex", 22], ["sáb", 9]];
+  const mx = Math.max(...sem.map((x) => x[1]));
+  $("#bars").innerHTML = sem.map(([d, n], i) => `<div class="${i === 4 ? "hi" : ""}"><small>${n}</small><i style="height:${(n / mx) * 100}%"></i><small>${d}</small></div>`).join("");
+  $("#cli").innerHTML = db.clientes.map((c) => `<tr><td>${c.nome}</td><td>${c.trat}</td><td>${c.tel}</td><td>${c.ultimo.split("-").reverse().join("/")}</td></tr>`).join("");
+
+  const notas = store.get("notificacoes", []).concat([
+    { t: "Novo agendamento pelo site", d: "Isabela Freitas · Avaliação 3D · hoje às 14:30", quando: "há 25 min" },
+    { t: "Nova avaliação 5★ no Google", d: "“Atendimento impecável do começo ao fim.”", quando: "há 1 h", ic: "star" },
+    { t: "Consulta confirmada pelo paciente", d: "Eduardo Moraes · Clareamento · 13:30", quando: "há 2 h", ic: "check" },
+    { t: "Orçamento de implantes simulado", d: "Protocolo superior · 24x · enviado pelo site", quando: "ontem", ic: "tooth" }
+  ]);
+  const renderNotes = () => {
+    $("#notes").innerHTML = notas.slice(0, 6).map((n) => `<div class="note ${n.novo ? "new" : ""}"><span class="ic">${ic(n.ic || "cal")}</span><div><b>${esc(n.t)}</b><small>${esc(n.d)} · ${n.quando}</small></div></div>`).join("");
+    $("#ncount").textContent = notas.filter((n) => n.novo).length + 2 + " novas";
+  };
+  renderNotes();
+
+  $("#pdate").textContent = `${DIAS[now.getDay()]}, ${now.getDate()} de ${MESES[now.getMonth()]}`;
+  $("#pclock").textContent = G.pad(now.getHours()) + ":" + G.pad(now.getMinutes());
+  const push = (t, d) => `<div class="push"><img src="img/logo-marca.png" alt=""><div><b>${esc(t)}</b>${esc(d)}</div></div>`;
+  const setG = (on) => {
+    $("#gcard").classList.toggle("on", on); $("#gst").textContent = on ? "Conectado (demonstração)" : "Desconectado";
+    $("#gbtn").textContent = on ? "Desconectar" : "Conectar";
+    $("#pushes").innerHTML = on ? notas.slice(0, 3).map((n) => push(n.t, n.d)).join("") : `<div class="push" style="opacity:.75"><img src="img/logo-marca.png" alt=""><div><b>Google Agenda</b>Conecte para receber avisos de novos agendamentos.</div></div>`;
+  };
+  setG(store.get("gcal", false));
+  $("#gbtn").onclick = () => {
+    const on = !store.get("gcal", false);
+    if (on) { $("#gbtn").textContent = "Conectando…"; setTimeout(() => { store.set("gcal", true); setG(true); notify("Google Agenda conectado (demonstração)"); }, 900); }
+    else { store.set("gcal", false); setG(false); notify("Google Agenda desconectado", "x"); }
+  };
+};
+</script>
+</body>
+</html>

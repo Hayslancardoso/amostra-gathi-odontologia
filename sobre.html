@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A clínica e a equipe · Gathi Odontologia</title>
+<meta name="description" content="Conheça a Gathi Odontologia em Uberlândia: manifesto, equipe de especialistas, estrutura e os valores por trás da nota 5,0 em 697 avaliações.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="sobre.html">
+<main>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / A clínica</div><h1 class="rv d1">Um lugar feito para <em>você relaxar.</em></h1></div>
+      <p class="lead rv d2">Luz natural, música baixa, café da casa e uma agenda que respeita o seu tempo. A Gathi nasceu para mudar a forma como Uberlândia se sente no dentista.</p>
+    </div>
+    <div class="wrap"><div class="banner rv d2"><img src="img/recepcao.webp" alt="Recepção clara e acolhedora da clínica"></div></div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap split" style="align-items:start">
+      <div><span class="eyebrow rv">Manifesto</span></div>
+      <div>
+        <p class="manifesto rv d1">Acreditamos que um sorriso bonito começa <em>muito antes</em> da cadeira: começa quando alguém escuta você <em>de verdade.</em></p>
+        <p class="lead rv d2" style="margin-top:30px">Por isso a primeira consulta dura uma hora, os planos vêm por escrito e cada paciente tem uma especialista de referência. É assim que se chega a 697 avaliações com nota máxima.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow rv">Equipe</span><h2 class="rv d1" style="margin-top:20px">Quatro especialistas, <em>um plano só.</em></h2></div><p class="lead rv d2">Nomes e registros fictícios nesta demonstração. No site real, entram as fotos e os CROs da equipe.</p></div>
+      <div class="team" id="team"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow rv">Estrutura</span><h2 class="rv d1" style="margin-top:20px">Tecnologia que <em>não aparece.</em></h2></div><p class="lead rv d2">Escâner intraoral, tomografia, microscópio e fresadora digital. Tudo para menos sessões e mais precisão.</p></div>
+      <div class="gallery rv">
+        <div><img src="img/consultorio-1.webp" alt="Consultório principal" loading="lazy"></div>
+        <div><img src="img/consultorio-2.webp" alt="Sala de atendimento" loading="lazy"></div>
+        <div><img src="img/atendimento.webp" alt="Atendimento com a especialista" loading="lazy"></div>
+        <div><img src="img/consultorio-3.webp" alt="Equipamentos digitais" loading="lazy"></div>
+        <div><img src="img/planejamento.webp" alt="Planejamento digital do sorriso" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="values">
+        <div class="rv"><span class="no">i.</span><h3>Tempo</h3><p>Consultas sem atraso e sem pressa. Seu horário é só seu.</p></div>
+        <div class="rv d1"><span class="no">ii.</span><h3>Transparência</h3><p>Plano e orçamento por escrito, com alternativas e prazos claros.</p></div>
+        <div class="rv d2"><span class="no">iii.</span><h3>Conforto</h3><p>Anestesia computadorizada, mantas, música e café na recepção.</p></div>
+        <div class="rv d3"><span class="no">iv.</span><h3>Constância</h3><p>Lembretes, revisões e um canal direto depois do tratamento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><div class="cta-block rv"><span class="orn"></span><div><span class="eyebrow light">Venha conhecer</span><h2 style="margin-top:20px">O café é por <em>nossa conta.</em></h2></div><div class="acts"><a href="agenda.html" class="btn btn-gold">Agendar avaliação</a><a href="contato.html" class="btn btn-line">Como chegar</a></div></div></div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, db, initials, esc } = G;
+  $("#team").innerHTML = db.profissionais.map((p, i) => `<div class="member rv d${i}"><div class="port"><span>${initials(p.nome.replace(/^Dr[a]?\.\s*/, ""))}</span></div><small>${esc(p.esp)}</small><b>${esc(p.nome)}</b><p>${esc(p.bio)}</p><p style="font-size:.74rem;margin-top:6px">${esc(p.cro)}</p></div>`).join("");
+};
+</script>
+</body>
+</html>

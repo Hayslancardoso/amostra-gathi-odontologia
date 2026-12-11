@@ -1,0 +1,20 @@
+Créditos das fotos (Unsplash, licença gratuita para uso comercial)
+
+hero-sorriso.webp: https://unsplash.com/photos/rosto-sorridente-da-mulher-yIitNO2Bgdo
+login-sorriso.webp: https://unsplash.com/photos/um-close-up-de-uma-mulher-com-um-sorriso-no-rosto-4lxmfcXKWc4
+depois-1.webp: https://unsplash.com/photos/um-close-up-da-boca-de-uma-pessoa-7Mut2WMWttA
+antes-1.webp: mesma foto acima com simulação digital de 'antes' (amarelado)
+depois-2.webp: https://unsplash.com/photos/um-close-up-da-boca-de-uma-mulher-com-dentes-brancos-RCQnbyQsnUg
+antes-2.webp: mesma foto acima com simulação digital de 'antes' (amarelado)
+consultorio-1.webp: https://unsplash.com/photos/consultorio-odontologico-moderno-com-cadeira-e-equipamentos-e7MJLM5VGjY
+consultorio-2.webp: https://unsplash.com/photos/uma-cadeira-odontologica-branca-em-uma-sala-com-uma-janela-44jaETSVX2I
+consultorio-3.webp: https://unsplash.com/photos/uma-sala-odontologica-com-mesa-e-cadeiras-Fdku_oMrDvk
+recepcao.webp: https://unsplash.com/photos/sala-de-espera-moderna-com-cadeiras-e-letreiro-inspirador-pxOQ-P97sA8
+implante-coroa.webp: https://unsplash.com/photos/mao-enluvada-segurando-um-implante-dentario-e-uma-coroa-eHwRLpfHSKY
+implante-modelo.webp: https://unsplash.com/photos/modelo-de-implante-dentario-com-dentes-W9YEY6G8LVM
+atendimento.webp: https://unsplash.com/photos/dentista-conversando-com-o-paciente-em-um-consultorio-odontologico-moderno-Bg81yWKZlMg
+planejamento.webp: https://unsplash.com/photos/homem-na-camisa-social-branca-segurando-a-caneta-preta--m-4tYmtLlI
+paciente-1.webp: https://unsplash.com/photos/mulher-mais-velha-sorridente-com-cabelo-grisalho-e-vestido-floral-SDfkKh7MSbs
+paciente-2.webp: https://unsplash.com/photos/mulher-com-cabelo-castanho-sorrindo-DDO0Cv4U9Gs
+
+Logo: foto de perfil pública da página https://www.facebook.com/gathiodonto

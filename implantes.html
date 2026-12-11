@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Implantes · Simule seu orçamento · Gathi Odontologia</title>
+<meta name="description" content="Simule em quatro passos o orçamento do seu implante dentário ou protocolo na Gathi Odontologia, em Uberlândia, com parcelamento.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="implantes.html">
+<main>
+  <section class="phero">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / Implantes</div><h1 class="rv d1">Dentes fixos, <em>conta clara.</em></h1></div>
+      <p class="lead rv d2">Simule seu orçamento em quatro passos. Os valores são de referência e o plano definitivo sai na avaliação, depois da tomografia.</p>
+    </div>
+    <div class="wrap"><div class="banner rv d2"><img src="img/implante-modelo.webp" alt="Modelo de implante dentário"></div></div>
+  </section>
+
+  <section style="padding-bottom:110px">
+    <div class="wrap sim">
+      <div class="sim-main rv">
+        <div class="progress" id="prog"><i></i><i></i><i></i><i></i></div>
+
+        <div class="step on" data-s="0">
+          <span class="eyebrow">Passo 1 de 4</span><h3>Quantos dentes você quer repor?</h3><p class="sub">Use os botões ou escolha a arcada completa.</p>
+          <div class="opts" style="margin-bottom:22px"><button class="opt on" data-mode="dentes"><span class="ck"></span><b>Alguns dentes</b><small>De 1 a 10 implantes unitários</small></button><button class="opt" data-mode="arcada"><span class="ck"></span><b>Arcada completa</b><small>Protocolo fixo sobre implantes</small></button></div>
+          <div id="modeDentes"><div class="counter"><button type="button" id="menos" aria-label="Menos">−</button><output id="qtd">1</output><button type="button" id="mais" aria-label="Mais">+</button></div><div class="teeth" id="teeth" aria-hidden="true"></div></div>
+          <div id="modeArcada" hidden><div class="opts" id="arcadas"></div></div>
+        </div>
+
+        <div class="step" data-s="1"><span class="eyebrow">Passo 2 de 4</span><h3>Qual tipo de implante?</h3><p class="sub">Todos com planejamento por tomografia e garantia por escrito.</p><div class="opts" id="tipos"></div></div>
+
+        <div class="step" data-s="2"><span class="eyebrow">Passo 3 de 4</span><h3>Algum complemento?</h3><p class="sub">Escolha quantos quiser. A tomografia 3D já está incluída.</p><div class="opts" id="extras"></div></div>
+
+        <div class="step" data-s="3"><span class="eyebrow">Passo 4 de 4</span><h3>Como prefere pagar?</h3><p class="sub">Condições fictícias, apenas para demonstração.</p><div class="opts" id="pags"></div></div>
+
+        <div class="step" data-s="4"><div class="confirm"><div class="ok" id="okIc"></div><span class="eyebrow">Simulação pronta</span><h2 style="margin:16px 0 10px">Seu sorriso, <em id="fimV"></em></h2><p class="lead" style="margin:0 auto" id="fimP"></p>
+          <div class="acts"><button class="btn btn-ink" id="salvar">Salvar no meu painel</button><a class="btn btn-gold" id="agendar" href="agenda.html?servico=implante">Agendar avaliação</a><button class="btn btn-line" id="refazer">Refazer</button></div></div></div>
+
+        <div class="sim-nav" id="nav"><button class="btn btn-line btn-sm" id="voltar">Voltar</button><button class="btn btn-ink btn-sm" id="avancar">Continuar</button></div>
+      </div>
+
+      <aside class="sim-side rv d1">
+        <h4>Seu orçamento</h4>
+        <div class="line"><span>Quantidade</span><b id="rQ">—</b></div>
+        <div class="line"><span>Tipo</span><b id="rT">—</b></div>
+        <div class="line"><span>Complementos</span><b id="rE">—</b></div>
+        <div class="line"><span>Pagamento</span><b id="rP">—</b></div>
+        <div class="tot"><small>Total estimado</small><span class="v" id="rV">R$ 0</span><span class="pp" id="rPP"></span></div>
+        <p class="fine">Valores de referência fictícios. O orçamento real depende de avaliação clínica e tomografia.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="rv">Do primeiro exame ao <em>sorriso fixo.</em></h2><p class="lead rv d1">Um protocolo pensado para ser previsível, confortável e sem surpresas no caminho.</p></div>
+      <div class="process" style="border-color:rgba(247,244,239,.12)">
+        <div class="rv" style="border-color:rgba(247,244,239,.12)"><span class="big" style="color:var(--gold)">01</span><h3>Tomografia 3D</h3><p class="muted">Medimos osso, nervos e espaço com precisão de décimos de milímetro.</p></div>
+        <div class="rv d1" style="border-color:rgba(247,244,239,.12)"><span class="big" style="color:var(--gold)">02</span><h3>Cirurgia guiada</h3><p class="muted">Guia impresso em 3D: menos cortes, menos inchaço, recuperação rápida.</p></div>
+        <div class="rv d2" style="border-color:rgba(247,244,239,.12)"><span class="big" style="color:var(--gold)">03</span><h3>Provisório no dia</h3><p class="muted">Quando indicado, você sai com dentes fixos provisórios no mesmo dia.</p></div>
+        <div class="rv d3" style="border-color:rgba(247,244,239,.12)"><span class="big" style="color:var(--gold)">04</span><h3>Coroa definitiva</h3><p class="muted">Zircônia fresada no fluxo digital, com cor e forma desenhadas para você.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, $$, ic, brl, db, notify } = G;
+  const TIPOS_D = [["coroa-mc", "Implante + coroa metalocerâmica", "Clássico, resistente e com ótimo custo-benefício", 3400], ["coroa-zr", "Implante + coroa em zircônia", "Translucidez natural, sem metal aparente", 3900], ["imediata", "Carga imediata em zircônia", "Dente provisório fixo no mesmo dia", 4600]];
+  const TIPOS_A = [["all4", "Protocolo All-on-4 em resina", "4 implantes por arcada, dentes fixos no mesmo dia", 24900], ["all6", "Protocolo All-on-6 em zircônia", "6 implantes e prótese premium definitiva", 38900]];
+  const EXTRAS = [["tomo", "Tomografia 3D", "Planejamento digital completo", 0], ["guia", "Guia cirúrgica digital", "Cirurgia mais rápida e precisa", 650], ["enxerto", "Enxerto ósseo", "Quando há pouco volume de osso", 1800], ["sedacao", "Sedação consciente", "Para quem tem medo de dentista", 900], ["prime", "Manutenção Infinity Prime", "12 meses de revisões e limpezas", 1200]];
+  const PAGS = [["pix", "À vista no PIX", "8% de desconto", 1, -0.08, 0], ["6x", "6x sem juros", "no cartão", 6, 0, 0], ["12x", "12x sem juros", "no cartão", 12, 0, 0], ["24x", "24x no boleto", "1,49% a.m. (fictício)", 24, 0, 0.0149]];
+  const st = { step: 0, mode: "dentes", n: 1, arc: 1, tipo: null, extras: new Set(["tomo"]), pag: "12x" };
+
+  const optH = (id, t, s, p, on, multi) => `<button type="button" class="opt ${on ? "on" : ""}" data-id="${id}"><span class="ck">${ic("check")}</span><b>${t}</b><small>${s}</small>${p !== null ? `<span class="p">${p}</span>` : ""}</button>`;
+  const teeth = () => { $("#teeth").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < st.n ? "on" : ""}"></i>`).join(""); $("#qtd").textContent = st.n; };
+  const arcadas = () => { $("#arcadas").innerHTML = [[1, "Uma arcada", "Superior ou inferior"], [2, "Duas arcadas", "Superior e inferior"]].map(([v, t, s]) => optH(v, t, s, null, st.arc === v)).join(""); $$("#arcadas .opt").forEach((b) => b.onclick = () => { st.arc = +b.dataset.id; arcadas(); calc(); }); };
+  const tipos = () => { const L = st.mode === "dentes" ? TIPOS_D : TIPOS_A; if (!L.find((t) => t[0] === st.tipo)) st.tipo = L[1] ? L[1][0] : L[0][0]; $("#tipos").innerHTML = L.map(([id, t, s, p]) => optH(id, t, s, brl(p) + (st.mode === "dentes" ? " por dente" : " por arcada"), st.tipo === id)).join(""); $$("#tipos .opt").forEach((b) => b.onclick = () => { st.tipo = b.dataset.id; tipos(); calc(); }); };
+  const extras = () => { $("#extras").innerHTML = EXTRAS.map(([id, t, s, p]) => optH(id, t, s, p ? "+ " + brl(p) : "Incluída", st.extras.has(id))).join(""); $$("#extras .opt").forEach((b) => b.onclick = () => { const id = b.dataset.id; if (id === "tomo") return notify("A tomografia já está incluída 😉", "spark"); st.extras.has(id) ? st.extras.delete(id) : st.extras.add(id); extras(); calc(); }); };
+  const pags = () => { const base = subtotal(); $("#pags").innerHTML = PAGS.map(([id, t, s, n, d, j]) => optH(id, t, s, parc(base, n, d, j), st.pag === id)).join(""); $$("#pags .opt").forEach((b) => b.onclick = () => { st.pag = b.dataset.id; pags(); calc(); }); };
+  const subtotal = () => {
+    const L = st.mode === "dentes" ? TIPOS_D : TIPOS_A; const t = L.find((x) => x[0] === st.tipo) || L[0];
+    const q = st.mode === "dentes" ? st.n : st.arc;
+    let v = t[3] * q; EXTRAS.forEach(([id, , , p]) => { if (st.extras.has(id)) v += id === "enxerto" ? p * Math.max(1, Math.ceil(q / 2)) : p; });
+    return v;
+  };
+  const total = (base, n, d, j) => j ? Math.round((base * j) / (1 - Math.pow(1 + j, -n)) * n) : Math.round(base * (1 + d));
+  const parc = (base, n, d, j) => n === 1 ? brl(total(base, n, d, j)) : `${n}x de ${brl(Math.round(total(base, n, d, j) / n))}`;
+  const calc = () => {
+    const L = st.mode === "dentes" ? TIPOS_D : TIPOS_A; const t = L.find((x) => x[0] === st.tipo);
+    const p = PAGS.find((x) => x[0] === st.pag); const base = subtotal(); const tot = total(base, p[3], p[4], p[5]);
+    $("#rQ").textContent = st.mode === "dentes" ? `${st.n} ${st.n > 1 ? "dentes" : "dente"}` : `${st.arc} ${st.arc > 1 ? "arcadas" : "arcada"}`;
+    $("#rT").textContent = t ? t[1] : "—";
+    $("#rE").textContent = [...st.extras].map((id) => EXTRAS.find((e) => e[0] === id)[1]).join(", ");
+    $("#rP").textContent = p[1];
+    $("#rV").textContent = brl(tot); $("#rPP").textContent = p[3] > 1 ? parc(base, p[3], p[4], p[5]) : "8% de desconto aplicado";
+    return { tot, p, t, base };
+  };
+  const go = (s) => {
+    st.step = s; $$(".step").forEach((el) => el.classList.toggle("on", +el.dataset.s === s));
+    $$("#prog i").forEach((i, k) => i.classList.toggle("done", k < s || s === 4));
+    $("#nav").style.display = s === 4 ? "none" : "flex"; $("#voltar").style.visibility = s === 0 ? "hidden" : "visible";
+    $("#avancar").textContent = s === 3 ? "Ver resultado" : "Continuar";
+    if (s === 1) tipos(); if (s === 2) extras(); if (s === 3) pags();
+    if (s === 4) { const r = calc(); $("#okIc").innerHTML = ic("check"); $("#fimV").textContent = brl(r.tot); $("#fimP").textContent = `${$("#rQ").textContent} · ${r.t[1]} · ${$("#rPP").textContent}`; $("#agendar").href = "agenda.html?servico=" + (st.mode === "dentes" ? "implante" : "protocolo"); }
+    calc();
+    if (innerWidth < 900 && s > 0) $(".sim-main").scrollIntoView({ behavior: "smooth" });
+  };
+  $$("[data-mode]").forEach((b) => b.onclick = () => { st.mode = b.dataset.mode; $$("[data-mode]").forEach((x) => x.classList.toggle("on", x === b)); $("#modeDentes").hidden = st.mode !== "dentes"; $("#modeArcada").hidden = st.mode !== "arcada"; st.tipo = null; tipos(); calc(); });
+  $$("[data-mode] .ck").forEach((c) => c.innerHTML = ic("check"));
+  $("#menos").onclick = () => { st.n = Math.max(1, st.n - 1); teeth(); calc(); };
+  $("#mais").onclick = () => { st.n = Math.min(10, st.n + 1); teeth(); calc(); };
+  $("#avancar").onclick = () => go(Math.min(4, st.step + 1));
+  $("#voltar").onclick = () => go(Math.max(0, st.step - 1));
+  $("#refazer").onclick = () => go(0);
+  $("#salvar").onclick = () => {
+    const r = calc();
+    db.salvarOrcamento({ resumo: `${$("#rQ").textContent} · ${r.t[1]}`, total: brl(r.tot), parcela: $("#rPP").textContent, linhas: [["Quantidade", $("#rQ").textContent], ["Tipo", r.t[1]], ["Complementos", $("#rE").textContent], ["Pagamento", r.p[1]], ["Total estimado", brl(r.tot)]], em: new Date().toISOString() });
+    const notas = G.store.get("notificacoes", []); notas.unshift({ t: "Orçamento de implantes simulado", d: `${$("#rQ").textContent} · ${r.p[1]} · pelo site`, quando: "agora", novo: true, ic: "tooth" }); G.store.set("notificacoes", notas.slice(0, 8));
+    notify("Orçamento salvo no seu painel");
+    $("#salvar").textContent = "Salvo ✓";
+  };
+  teeth(); tipos(); arcadas(); go(0);
+};
+</script>
+</body>
+</html>

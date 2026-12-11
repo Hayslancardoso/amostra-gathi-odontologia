@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendar consulta · Gathi Odontologia</title>
+<meta name="description" content="Escolha tratamento, especialista, dia e horário e agende sua consulta na Gathi Odontologia, com envio direto para o Google Agenda.">
+<meta name="theme-color" content="#0F3B3A">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body data-page="agenda.html">
+<main>
+  <section class="phero" style="padding-bottom:40px">
+    <div class="wrap phero-grid">
+      <div><div class="crumbs rv"><a href="index.html">Início</a> / Agenda</div><h1 class="rv d1">Reserve o seu <em>tempo.</em></h1></div>
+      <p class="lead rv d2">Quatro escolhas e pronto. A confirmação vai para o seu painel e, com um toque, para o seu Google Agenda.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:120px">
+    <div class="wrap ag" id="ag">
+      <div class="ag-panel rv" id="agPanel">
+        <div class="ag-step"><span class="n">1</span><h3>Tratamento</h3></div>
+        <div class="chips" id="agCats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+        <div class="svc-list" id="agSvcs"></div>
+        <div class="ag-step"><span class="n">2</span><h3>Especialista</h3></div>
+        <div class="pros" id="agPros"></div>
+        <div class="ag-step"><span class="n">3</span><h3>Dia</h3></div>
+        <div class="cal-head"><button type="button" id="prev" aria-label="Mês anterior"></button><b id="mes"></b><button type="button" id="next" aria-label="Próximo mês"></button></div>
+        <div class="cal" id="cal"></div>
+        <div class="ag-step"><span class="n">4</span><h3>Horário</h3></div>
+        <div class="slots" id="slots"><p class="muted" style="grid-column:1/-1">Escolha um dia para ver os horários livres.</p></div>
+      </div>
+      <aside class="ag-sum rv d1">
+        <div class="sum-card">
+          <h4>Resumo do agendamento</h4>
+          <div class="line"><span>Tratamento</span><b id="sSvc">—</b></div>
+          <div class="line"><span>Especialista</span><b id="sPro">—</b></div>
+          <div class="line"><span>Data</span><b id="sDia">—</b></div>
+          <div class="line"><span>Horário</span><b id="sHora">—</b></div>
+          <div class="line"><span>Referência</span><b id="sPreco">—</b></div>
+          <form id="agForm" style="margin-top:22px" novalidate>
+            <div class="field" data-f="nome"><label for="aNome" style="color:#F7F4EF">Nome</label><input class="input" id="aNome" autocomplete="name"><span class="msg-err">Informe seu nome.</span></div>
+            <div class="field" data-f="tel"><label for="aTel" style="color:#F7F4EF">Celular</label><input class="input" id="aTel" inputmode="tel" placeholder="(34) 9 0000-0000" autocomplete="tel"><span class="msg-err">Informe um celular com DDD.</span></div>
+            <button class="btn btn-gold" type="submit" id="agBtn" disabled style="opacity:.5">Confirmar agendamento</button>
+          </form>
+          <p class="fine" style="color:#8FA7A3">Agendamento de demonstração. Nada é enviado à clínica.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<script>
+window.pageInit = (G) => {
+  const { $, $$, ic, db, agenda, brl, ymd, fromYmd, fmtLong, MESES, auth, notify, esc } = G;
+  const qs = new URLSearchParams(location.search);
+  const st = { cat: null, svc: qs.get("servico") || qs.get("t"), pro: null, dia: null, hora: null, mes: new Date() };
+  st.mes.setDate(1);
+  if (st.svc && db.servico(st.svc)) st.cat = db.servico(st.svc).cat; else { st.svc = "avaliacao"; st.cat = "prevencao"; }
+  const u = auth.user(); $("#aNome").value = u ? u.nome : "";
+  $("#prev").innerHTML = ic("left"); $("#next").innerHTML = ic("right");
+
+  const renderCats = () => {
+    $("#agCats").innerHTML = db.categorias.map((c) => `<button type="button" class="chip ${c.id === st.cat ? "on" : ""}" data-c="${c.id}">${c.nome}</button>`).join("");
+    $$("#agCats .chip").forEach((b) => b.onclick = () => { st.cat = b.dataset.c; st.svc = db.servicos.find((s) => s.cat === st.cat).id; st.pro = null; st.dia = null; st.hora = null; all(); });
+  };
+  const renderSvcs = () => {
+    $("#agSvcs").innerHTML = db.servicos.filter((s) => s.cat === st.cat).map((s) => `<button type="button" class="svc ${s.id === st.svc ? "on" : ""}" data-s="${s.id}"><span><b>${s.nome}</b><small>${s.dur} min</small></span><small>${brl(s.preco)}</small></button>`).join("");
+    $$("#agSvcs .svc").forEach((b) => b.onclick = () => { st.svc = b.dataset.s; st.pro = null; st.dia = null; st.hora = null; all(); });
+  };
+  const renderPros = () => {
+    const pros = db.profissionais.filter((p) => p.cats.includes(st.cat));
+    if (!st.pro || !pros.find((p) => p.id === st.pro)) st.pro = pros[0].id;
+    $("#agPros").innerHTML = pros.map((p) => `<button type="button" class="pro ${p.id === st.pro ? "on" : ""}" data-p="${p.id}"><span class="mono">${G.initials(p.nome)}</span><b>${p.nome}</b><small>${p.esp}</small></button>`).join("");
+    $$("#agPros .pro").forEach((b) => b.onclick = () => { st.pro = b.dataset.p; st.dia = null; st.hora = null; all(); });
+  };
+  const renderCal = () => {
+    const y = st.mes.getFullYear(), m = st.mes.getMonth();
+    $("#mes").textContent = `${MESES[m]} ${y}`;
+    const first = new Date(y, m, 1).getDay(); const days = new Date(y, m + 1, 0).getDate(); const hoje = ymd(new Date());
+    let h = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"].map((d) => `<span class="dw">${d}</span>`).join("");
+    for (let i = 0; i < first; i++) h += "<span></span>";
+    for (let d = 1; d <= days; d++) {
+      const ds = ymd(new Date(y, m, d)); const n = agenda.diaDisponivel(ds, st.pro);
+      h += `<button type="button" data-d="${ds}" ${n ? "" : "disabled"} class="${ds === st.dia ? "on" : ""} ${ds === hoje ? "today" : ""}" aria-label="${fmtLong(ds)}${n ? ", " + n + " horários" : ", indisponível"}">${d}${n && n <= 4 ? '<i class="few"></i>' : ""}</button>`;
+    }
+    $("#cal").innerHTML = h;
+    $$("#cal button[data-d]").forEach((b) => b.onclick = () => { st.dia = b.dataset.d; st.hora = null; renderCal(); renderSlots(); sum(); });
+    const now = new Date(); $("#prev").disabled = y === now.getFullYear() && m === now.getMonth();
+    $("#prev").style.opacity = $("#prev").disabled ? .3 : 1;
+  };
+  const renderSlots = () => {
+    if (!st.dia) { $("#slots").innerHTML = '<p class="muted" style="grid-column:1/-1">Escolha um dia para ver os horários livres.</p>'; return; }
+    $("#slots").innerHTML = agenda.horarios(st.dia, st.pro).map((s) => `<button type="button" class="slot ${s.hora === st.hora ? "on" : ""}" ${s.livre ? "" : "disabled"} data-h="${s.hora}">${s.hora}</button>`).join("");
+    $$("#slots .slot").forEach((b) => b.onclick = () => { st.hora = b.dataset.h; renderSlots(); sum(); if (innerWidth < 900) $(".ag-sum").scrollIntoView({ behavior: "smooth" }); });
+  };
+  const sum = () => {
+    const s = db.servico(st.svc), p = db.profissional(st.pro);
+    $("#sSvc").textContent = s ? s.nome : "—"; $("#sPro").textContent = p ? p.nome : "—";
+    $("#sDia").textContent = st.dia ? fmtLong(st.dia) : "—"; $("#sHora").textContent = st.hora || "—";
+    $("#sPreco").textContent = s ? "a partir de " + brl(s.preco) + (s.unidade ? " " + s.unidade : "") : "—";
+    const ok = st.svc && st.pro && st.dia && st.hora; $("#agBtn").disabled = !ok; $("#agBtn").style.opacity = ok ? 1 : .5;
+  };
+  const all = () => { renderCats(); renderSvcs(); renderPros(); renderCal(); renderSlots(); sum(); };
+  $("#prev").onclick = () => { st.mes.setMonth(st.mes.getMonth() - 1); renderCal(); };
+  $("#next").onclick = () => { st.mes.setMonth(st.mes.getMonth() + 1); renderCal(); };
+  all();
+
+  $("#agForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nOk = $("#aNome").value.trim().length > 2, tOk = $("#aTel").value.replace(/\D/g, "").length >= 10;
+    document.querySelector('[data-f="nome"]').classList.toggle("err", !nOk);
+    document.querySelector('[data-f="tel"]').classList.toggle("err", !tOk);
+    if (!nOk || !tOk) return notify("Confira nome e celular.", "x");
+    const a = agenda.criar({ servico: st.svc, pro: st.pro, data: st.dia, hora: st.hora, nome: $("#aNome").value.trim(), email: u ? u.email : "", tel: $("#aTel").value });
+    notify("Consulta confirmada! Código " + a.id);
+    const s = db.servico(a.servico), p = db.profissional(a.pro);
+    $("#ag").innerHTML = `<div class="ag-panel" style="grid-column:1/-1"><div class="confirm">
+      <div class="ok">${ic("check")}</div><span class="eyebrow">Agendamento confirmado · ${a.id}</span>
+      <h2 style="margin:18px 0 12px">Até ${fmtLong(a.data).split(",")[0]}, <em>${esc(a.nome.split(" ")[0])}.</em></h2>
+      <p class="lead" style="margin:0 auto">${s.nome} com ${p.nome}<br>${fmtLong(a.data)}, das ${a.hora} às ${agenda.fim(a)}</p>
+      <div class="acts">
+        <a class="btn btn-ink" href="${agenda.googleUrl(a)}" target="_blank" rel="noopener"><svg class="gcal-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff"/><path d="M3 8h18" stroke="#4285F4" stroke-width="2.4"/><text x="12" y="18.5" font-size="8.5" text-anchor="middle" font-family="Arial" font-weight="700" fill="#4285F4">${fromYmd(a.data).getDate()}</text></svg>Adicionar ao Google Agenda</a>
+        <button class="btn btn-line" id="ics">${ic("download")} Baixar .ics</button>
+        <a class="btn btn-line" href="painel.html">Ver no meu painel</a>
+      </div>
+      <p class="fine">Você receberá um lembrete 2 horas antes (no arquivo .ics). Demonstração: nenhum dado foi enviado à clínica.</p>
+    </div></div>`;
+    $("#ics").onclick = () => agenda.ics(a);
+    scrollTo({ top: 0, behavior: "smooth" });
+  });
+};
+</script>
+</body>
+</html>

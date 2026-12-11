@@ -121,7 +121,7 @@ window.pageInit = (G) => {
     const s = db.servico(a.servico), p = db.profissional(a.pro);
     $("#ag").innerHTML = `<div class="ag-panel" style="grid-column:1/-1"><div class="confirm">
       <div class="ok">${ic("check")}</div><span class="eyebrow">Agendamento confirmado · ${a.id}</span>
-      <h2 style="margin:18px 0 12px">Até ${fmtLong(a.data).split(",")[0]}, <em>${esc(a.nome.split(" ")[0])}.</em></h2>
+      <h2 style="margin:18px 0 12px">Combinado, <em>${esc(a.nome.split(" ")[0])}.</em></h2>
       <p class="lead" style="margin:0 auto">${s.nome} com ${p.nome}<br>${fmtLong(a.data)}, das ${a.hora} às ${agenda.fim(a)}</p>
       <div class="acts">
         <a class="btn btn-ink" href="${agenda.googleUrl(a)}" target="_blank" rel="noopener"><svg class="gcal-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="#fff"/><path d="M3 8h18" stroke="#4285F4" stroke-width="2.4"/><text x="12" y="18.5" font-size="8.5" text-anchor="middle" font-family="Arial" font-weight="700" fill="#4285F4">${fromYmd(a.data).getDate()}</text></svg>Adicionar ao Google Agenda</a>
